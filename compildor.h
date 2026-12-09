@@ -18,7 +18,7 @@ typedef enum {
 
 // 2. Códigos de operadores y control
 typedef enum {
-    OP_ASIG,          // <-
+    OP_ASIG,          // =
     OP_SUMA,          // +
     OP_RESTA,         // -
     OP_ALEAR,         // alear   (&) 

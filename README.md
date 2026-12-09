@@ -10,7 +10,7 @@ Proyecto de diseño e implementación de un compilador para una calculadora de p
 | :--- | :--- | :--- | :--- |
 | Entero con signo (`signed`) | `pulso` | `pulso empuje <- -10;` |
 | Entero sin signo (`unsigned`) | `reserva` | `reserva viales <- 0x0F;` |
-| Asignación | `<-` | `viales <- viales + 5;` |
+| Asignación | `=` | `viales <- viales + 5;` |
 | Operaciones aritméticas | `+`, `-` | `empuje <- empuje - 2;` |
 | AND bit a bit | `alear` | `viales <- empuje alear 0x0F;` |
 | OR bit a bit | `mezclar` | `viales <- empuje mezclar viales;` |
