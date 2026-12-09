@@ -1,0 +1,53 @@
+#ifndef COMPILADOR_H
+#define COMPILADOR_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+
+#define MAX_LEXEMA 64
+
+// 1. Tipos de datos de lenguaje
+typedef enum {
+    TIPO_ERROR = -1,
+    TIPO_NEUTRO = 0,  // Literales 0..127
+    TIPO_PULSO,       // signed   (-128 a 127)
+    TIPO_RESERVA      // unsigned (0 a 255)
+} TipoDato;
+
+// 2. Códigos de operadores y control
+typedef enum {
+    OP_ASIG,          // <-
+    OP_SUMA,          // +
+    OP_RESTA,         // -
+    OP_ALEAR,         // alear   (&) 
+    OP_MEZCLAR,       // mezclar (|)
+    OP_DESVIAR,       // desviar (^) 
+    OP_EQ,            // == 
+    OP_NEQ,           // != 
+    OP_LT,            // < 
+    OP_LE,            // <= 
+    OP_GT,            // > 
+    OP_GE,            // >= 
+    OP_LABEL,         // ancla <ID>: 
+    OP_GOTO,          // saltar <ID>; 
+    OP_IF_GOTO        // si (<cond>) saltar <ID>; 
+} CodigoOp;
+
+// 3. Atributo que pasa entre Bison, Semántica y Cuádrupla
+typedef struct {
+    char dir[MAX_LEXEMA]; // Nombre de variable, literal o temporal
+    TipoDato tipo;
+    bool es_literal;
+    int valor;
+} ExprAttr;
+
+// 4. Variables globales compartidas
+extern int yylineno;
+extern int errores_lexicos;
+extern int errores_sintacticos;
+extern int errores_semanticos;
+
+
+#endif
