@@ -2,6 +2,7 @@
 #define ETIQUETAS_H
 
 #include <stbool.h>
+#include "compilador.h"
 
 #define MAX_ETIQUETAS 256
 #define MAX_NOMBRE_ETIQUETA 64
