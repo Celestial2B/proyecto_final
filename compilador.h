@@ -7,6 +7,9 @@
 #include <stdbool.h>
 
 #define MAX_LEXEMA 64
+#define MAX_SIMBOLOS  256
+#define MAX_ETIQUETAS 256
+#define MAX_CUAD      1024
 
 // 1. Tipos de datos de lenguaje
 typedef enum {
@@ -48,6 +51,5 @@ extern int yylineno;
 extern int errores_lexicos;
 extern int errores_sintacticos;
 extern int errores_semanticos;
-
 
 #endif
