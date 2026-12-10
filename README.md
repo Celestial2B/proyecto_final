@@ -22,3 +22,19 @@ Proyecto de diseño e implementación de un compilador para una calculadora de p
 | Fin de sentencia | `;` | `reserva total;` |
 
 
+## Estructura del proyecto
+
+scanner.l
+    Analizador léxico (Flex)
+
+semantica.h / semantica.c
+    Reglas semánticas
+
+tabla_simbolos.h / tabla_simbolos.c
+    Gestión de variables
+
+etiquetas.h / etiquetas.c
+    Gestión de etiquetas y gotos
+
+tac.h / tac.c
+    Generación de TAC y temporales tipados
