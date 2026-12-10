@@ -7,6 +7,9 @@
 #include <stdbool.h>
 
 #define MAX_LEXEMA 64
+#define MAX_SIMBOLOS  256
+#define MAX_ETIQUETAS 256
+#define MAX_CUAD      1024
 
 // 1. Tipos de datos de lenguaje
 typedef enum {
@@ -49,5 +52,25 @@ extern int errores_lexicos;
 extern int errores_sintacticos;
 extern int errores_semanticos;
 
+// 5. Estructuras de las tablas
+typedef struct {
+    char nombre[MAX_LEXEMA];
+    TipoDato tipo;        // TIPO_PULSO o TIPO_RESERVAA
+    int linea;            // Línea de declaración
+} EntradaSimbolo;
+
+typedef struct {
+    char nombre[MAX_LEXEMA];
+    bool definida;        
+    int linea;
+} EntradaEtiqueta;
+
+// 6. Funciones de las tablas
+void inicializar_tablas(void);
+bool insertar_variable(const char *nombre, TipoDato tipo, int linea);
+EntradaSimbolo* buscar_variable(const char *nombre);
+void registrar_ancla(const char *nombre, int linea);
+void registrar_salto(const char *nombre, int linea);
+void validar_anclas_pendientes(void);
 
 #endif
