@@ -12,7 +12,7 @@ int errores_sintacticos = 0;
 %}
 
 %union {
-    int num;
+    long long num;
     char str[MAX_LEXEMA];
     TipoDato tipo;
     CodigoOp op;
