@@ -105,14 +105,32 @@ bool verificar_relacional(TipoDato izquierdo,TipoDato derecho){
  * neutro -> pulso OK
  * reserva -> ERROR
  */
-TipoDato verificar_unario(TipoDato operando) {
-    if(operando == TIPO_ERROR){
+TipoDato verificar_unario(
+    TipoDato operando,
+    bool es_literal,
+    long long valor
+) {
+
+    if (operando == TIPO_ERROR) {
         return TIPO_ERROR;
     }
 
-    if(operando == TIPO_RESERVA){
-        return TIPO_ERROR;
+    // Un operando signed admite menos unario.
+    if (operando == TIPO_PULSO) {
+        return TIPO_PULSO;
     }
 
-    return TIPO_PULSO;
+    // Los literales neutros (0 a 127) pueden
+    // convertirse en signed al aplicar el signo menos.
+    if (operando == TIPO_NEUTRO) {
+        return TIPO_PULSO;
+    }
+
+    // Excepción: el literal 128 permite formar -128.
+    if (es_literal && valor == 128) {
+        return TIPO_PULSO;
+    }
+
+    // Los operandos unsigned restantes no se permiten.
+    return TIPO_ERROR;
 }
