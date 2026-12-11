@@ -134,3 +134,8 @@ TipoDato verificar_unario(
     // Los operandos unsigned restantes no se permiten.
     return TIPO_ERROR;
 }
+
+bool verificar_rango_literal(long long valor) {
+
+    return valor >= 0 && valor <= 255;
+}
