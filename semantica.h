@@ -6,6 +6,9 @@
 /*
  * Operaciones aritméticas (+,-)
  */
+
+bool verificar_rango_literal(long long valor);
+
 TipoDato verificar_aritmetica(
     TipoDato izquierdo,
     TipoDato derecho
