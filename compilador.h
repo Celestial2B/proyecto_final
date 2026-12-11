@@ -43,7 +43,7 @@ typedef struct {
     char dir[MAX_LEXEMA]; // Nombre de variable, literal o temporal
     TipoDato tipo;
     bool es_literal;
-    int valor;
+    long long valor;
 } ExprAttr;
 
 // 4. Variables globales compartidas
