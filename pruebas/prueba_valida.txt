@@ -1,0 +1,20 @@
+pulso p1 = 10;
+pulso p2 = -5;
+reserva r1 = 200;
+reserva r2;
+
+p2 = p1 + 15;
+p1 = -p2;
+r2 = r1 alear p1;
+r2 = r2 mezclar 3;
+r2 = r2 desviar 1;
+
+ancla INICIO:
+si (p1 < 0) saltar POSITIVO;
+saltar FIN;
+
+ancla POSITIVO:
+p1 = p1 + 1;
+si (p1 < 2) saltar INICIO;
+
+ancla FIN:

@@ -1,4 +1,4 @@
-#include "compilador.h"
+#include "tabla.h"
 
 /* Arreglos internos de la tabla y sus contadores */
 static EntradaSimbolo tabla_simbolos[MAX_SIMBOLOS];
@@ -64,24 +64,25 @@ bool insertar_variable(const char *nombre, TipoDato tipo, int linea) {
  * Reporta un error semántico si la etiqueta ya fue declarada previamente o la tabla de etiquetas está llena.
  */
 void registrar_ancla(const char *nombre, int linea) {
-    for(int i = 0; i < num_etiquetas; i++) {
-        if(strcmp(tabla_etiquetas[i].nombre, nombre) == 0) {
+    for (int i = 0; i < num_etiquetas; i++) {
+        if (strcmp(tabla_etiquetas[i].nombre, nombre) == 0) {
+            if (tabla_etiquetas[i].definida) {
                 fprintf(stderr, "Error semántico (línea %d): la etiqueta '%s' ya fue declarada en la línea %d.\n",
                         linea, nombre, tabla_etiquetas[i].linea);
                 errores_semanticos++;
-        } else {
-            // Venía de un 'saltar' previo: ahora queda oficialmente definida
-            tabla_etiquetas[i].definida = true;
-            tabla_etiquetas[i].linea = linea;
+            } else {
+                // Venía de un 'saltar' previo: ahora queda oficialmente definida
+                tabla_etiquetas[i].definida = true;
+                tabla_etiquetas[i].linea = linea;
+            }
+            return;
         }
-        return;
     }
 
-    if(num_simbolos >= MAX_SIMBOLOS) {
+    if (num_etiquetas >= MAX_ETIQUETAS) {
         fprintf(stderr, "Error fatal: tabla de etiquetas llena (máximo %d).\n", MAX_ETIQUETAS);
         return;
     }
-
 
     strncpy(tabla_etiquetas[num_etiquetas].nombre, nombre, MAX_LEXEMA - 1);
     tabla_etiquetas[num_etiquetas].nombre[MAX_LEXEMA - 1] = '\0';

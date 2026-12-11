@@ -43,4 +43,11 @@ void error_semantico(
     const char *mensaje
 );
 
+/*
+ * Menos unario (-expr)
+ */
+TipoDato verificar_unario(
+    TipoDato operando
+);
+
 #endif

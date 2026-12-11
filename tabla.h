@@ -23,7 +23,6 @@ typedef struct {
 void inicializar_tablas(void);
 bool insertar_variable(const char *nombre, TipoDato tipo, int linea);
 EntradaSimbolo* buscar_variable(const char *nombre);
-void imprimir_tabla_simbolos(void);
 
 // Gestión de etiquetas de salto (ancla / saltar)
 void registrar_ancla(const char *nombre, int linea);
