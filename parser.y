@@ -284,14 +284,31 @@ expr
               $$.tipo = sim->tipo;
           }
       }
-    | TOK_NUM
-      {
-          snprintf($$.dir, MAX_LEXEMA, "%d", $1);
-          $$.es_literal = true;
-          $$.valor = $1;
-          /* 0..127 es neutro; 128..255 solo cabe en reserva (sin signo) */
-          $$.tipo = ($1 <= 127) ? TIPO_NEUTRO : TIPO_RESERVA;
-      }
+| TOK_NUM
+{
+    snprintf($$.dir, MAX_LEXEMA, "%lld", $1);
+
+    $$.es_literal = true;
+    $$.valor = $1;
+
+    // Primero verificamos el rango permitido.
+    if (!verificar_rango_literal($1)) {
+
+        error_semantico(
+            "Constante fuera del rango de 8 bits (0 a 255)"
+        );
+
+        $$.tipo = TIPO_ERROR;
+
+    } else {
+
+        // 0..127: literal neutro.
+        // 128..255: literal unsigned.
+        $$.tipo = ($1 <= 127)
+                    ? TIPO_NEUTRO
+                    : TIPO_RESERVA;
+    }
+}
     ;
 
 %%
