@@ -47,7 +47,8 @@ void error_semantico(
  * Menos unario (-expr)
  */
 TipoDato verificar_unario(
-    TipoDato operando
-);
+    TipoDato operando,
+    bool es_literal,
+    long long valor);
 
 #endif
