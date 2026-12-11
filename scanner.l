@@ -86,10 +86,10 @@ static long long convertir_literal(const char *texto, int base) {
                     }
 
     /* Literales decimales */
-{DIGITO}+           {
-                        yylval.num = (int)strtol(yytext, NULL, 10);
-                        return TOK_NUM;
-                    }
+{DIGITO}+ {
+    yylval.num = convertir_literal(yytext, 10);
+    return TOK_NUM;
+}
 
     /* Identificadores */
 {LETRA}{ALFANUM}*   {
