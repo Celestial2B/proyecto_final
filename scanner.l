@@ -75,10 +75,10 @@ static long long convertir_literal(const char *texto, int base) {
 ")"                 { return TOK_PAR_DER; }
 
     /* Literales hexadecimales */
-0[xX]{HEX}+         { 
-                        yylval.num = (int)strtol(yytext, NULL, 16);
-                        return TOK_NUM;
-                    }
+0[xX]{HEX}+ {
+    yylval.num = convertir_literal(yytext, 16);
+    return TOK_NUM;
+}
 
 0[xX]{ALFANUM}*     {
                         fprintf(stderr, "Error léxico (línea %d): hexadecimal mal formado '%s'\n", yylineno, yytext);
