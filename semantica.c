@@ -44,15 +44,15 @@ TipoDato verificar_aritmetica(TipoDato izquierdo, TipoDato derecho) {
  * si aparece reserva -> reserva
  */
 TipoDato verificar_bitwise(TipoDato izquierdo, TipoDato derecho) {
-    if(izquierdo == TIPO_ERROR && derecho ==TIPO_ERROR) {
+    if(izquierdo == TIPO_ERROR || derecho ==TIPO_ERROR) {
         return TIPO_ERROR;
     }
 
-    if(izquierdo == TIPO_RESERVA && derecho == TIPO_RESERVA) {
+    if(izquierdo == TIPO_RESERVA || derecho == TIPO_RESERVA) {
         return TIPO_RESERVA;
     }
 
-    if(izquierdo == TIPO_PULSO && derecho == TIPO_RESERVA) {
+    if(izquierdo == TIPO_PULSO || derecho == TIPO_RESERVA) {
         return TIPO_PULSO;
     }
 
