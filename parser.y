@@ -164,18 +164,65 @@ expr
               emitirCuadruplo("+", $1.dir, $3.dir, $$.dir);
           }
       }
-    | expr TOK_RESTA expr
-      {
-          TipoDato t = verificar_aritmetica($1.tipo, $3.tipo);
-          if (t == TIPO_ERROR) {
-              if ($1.tipo != TIPO_ERROR && $3.tipo != TIPO_ERROR)
-                  error_semantico("Tipos incompatibles en resta '-'");
-              $$.tipo = TIPO_ERROR;
-          } else {
-              generarTemporal(&$$, t);
-              emitirCuadruplo("-", $1.dir, $3.dir, $$.dir);
-          }
-      }
+| TOK_RESTA expr %prec UMINUS
+{
+    TipoDato t = verificar_unario(
+        $2.tipo,
+        $2.es_literal,
+        $2.valor
+    );
+
+    if (t == TIPO_ERROR) {
+
+        if ($2.tipo != TIPO_ERROR) {
+
+            if ($2.es_literal && $2.valor > 128) {
+                error_semantico(
+                    "Literal negativo fuera del rango signed de 8 bits (-128 a -1)"
+                );
+            } else {
+                error_semantico(
+                    "No se puede aplicar '-' unario a un operando unsigned"
+                );
+            }
+        }
+
+        $$.tipo = TIPO_ERROR;
+        $$.es_literal = false;
+        $$.valor = 0;
+        strcpy($$.dir, "0");
+
+    } else {
+
+        // Si es un literal, conservamos el valor negativo.
+        if ($2.es_literal) {
+
+            snprintf(
+                $$.dir,
+                MAX_LEXEMA,
+                "%lld",
+                -$2.valor
+            );
+
+            $$.tipo = TIPO_PULSO;
+            $$.es_literal = true;
+            $$.valor = -$2.valor;
+
+        } else {
+
+            // Si es una variable o una expresión,
+            // generamos una operación unaria en TAC.
+            generarTemporal(&$$, t);
+
+            emitirCuadruplo(
+                "UMINUS",
+                $2.dir,
+                "-",
+                $$.dir
+            );
+        }
+    }
+}
     | expr TOK_ALEAR expr
       {
           TipoDato t = verificar_bitwise($1.tipo, $3.tipo);
