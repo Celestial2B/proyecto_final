@@ -25,9 +25,26 @@ Proyecto de diseño e implementación de un compilador para una calculadora de p
 ## Estructura del proyecto
 
 | Archivo | Descripción |
-| :--- | :--- |
-| `scanner.l` | Analizador léxico (Flex) |
-| `semantica.h` / `semantica.c` | Reglas semánticas |
-| `tabla.h` / `tabla.c` | Tabla de símbolos y etiquetas |
-| `etiquetas.h` / `etiquetas.c` | Gestión de etiquetas y gotos |
-| `tac.h` / `tac.c` | Generación de TAC y temporales tipados |
+|---|---|
+| `scanner.l` | Analizador léxico implementado con Flex. |
+| `parser.y` | Gramática y analizador sintáctico implementados con Bison. |
+| `compilador.h` | Declaraciones y estructuras generales del compilador. |
+| `semantica.h` / `semantica.c` | Implementación de las reglas y validaciones semánticas. |
+| `tabla.h` / `tabla.c` | Gestión de la tabla de símbolos, etiquetas y saltos. |
+| `tac.h` / `tac.c` | Generación de código intermedio de tres direcciones (TAC) y temporales. |
+| `pruebas/` | Archivos de prueba para verificar el funcionamiento del compilador. |
+
+## Pruebas de funcionamiento
+
+La carpeta `pruebas/` contiene los siguientes archivos:
+
+| Archivo | Descripción |
+|---|---|
+| `programa_valido.txt` | Programa válido que demuestra la generación de código intermedio TAC. |
+| `error_sintactico.txt` | Prueba de detección de errores sintácticos. |
+| `error_gramatical.txt` | Prueba de una estructura que incumple las reglas de la gramática. |
+| `error_semantico.txt` | Prueba de incompatibilidad de tipos en operaciones aritméticas. |
+| `error_etiqueta.txt` | Prueba de detección de saltos hacia etiquetas inexistentes. |
+| `prueba_aritmetica_error.txt` | Prueba de validación de tipos en operaciones aritméticas. |
+| `prueba_bitwise.txt` | Prueba de operaciones bit a bit: AND, OR y XOR. |
+| `prueba_valida.txt` | Programa adicional para comprobar la compilación y generación de TAC. |
