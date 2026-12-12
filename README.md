@@ -44,7 +44,3 @@ La carpeta `pruebas/` contiene los siguientes archivos:
 | `error_sintactico.txt` | Prueba de detección de errores sintácticos. |
 | `error_gramatical.txt` | Prueba de una estructura que incumple las reglas de la gramática. |
 | `error_semantico.txt` | Prueba de incompatibilidad de tipos en operaciones aritméticas. |
-| `error_etiqueta.txt` | Prueba de detección de saltos hacia etiquetas inexistentes. |
-| `prueba_aritmetica_error.txt` | Prueba de validación de tipos en operaciones aritméticas. |
-| `prueba_bitwise.txt` | Prueba de operaciones bit a bit: AND, OR y XOR. |
-| `prueba_valida.txt` | Programa adicional para comprobar la compilación y generación de TAC. |
