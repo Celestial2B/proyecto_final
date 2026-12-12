@@ -43,20 +43,50 @@ TipoDato verificar_aritmetica(TipoDato izquierdo, TipoDato derecho) {
  * pulso op pulso -> pulso
  * si aparece reserva -> reserva
  */
+/*
+ * Reglas para AND, OR y XOR.
+ *
+ * pulso op pulso       -> pulso
+ * pulso op reserva     -> reserva
+ * reserva op pulso     -> reserva
+ * reserva op reserva   -> reserva
+ *
+ * Convención para literales neutros:
+ * - Si se combinan con pulso, adoptan el tipo pulso.
+ * - Si se combinan con reserva, el resultado es reserva.
+ * - Si ambos son neutros, se considera reserva por defecto.
+ */
 TipoDato verificar_bitwise(TipoDato izquierdo, TipoDato derecho) {
-    if(izquierdo == TIPO_ERROR || derecho ==TIPO_ERROR) {
+
+    // Si algún operando tiene un error previo, se propaga.
+    if (izquierdo == TIPO_ERROR || derecho == TIPO_ERROR) {
         return TIPO_ERROR;
     }
 
-    if(izquierdo == TIPO_RESERVA || derecho == TIPO_RESERVA) {
+    // Si al menos uno es reserva, el resultado es reserva.
+    if (izquierdo == TIPO_RESERVA || derecho == TIPO_RESERVA) {
         return TIPO_RESERVA;
     }
 
-    if(izquierdo == TIPO_PULSO || derecho == TIPO_RESERVA) {
+    // Ambos operandos son pulso.
+    if (izquierdo == TIPO_PULSO && derecho == TIPO_PULSO) {
         return TIPO_PULSO;
     }
 
-    return TIPO_NEUTRO;
+    // Un pulso combinado con un literal neutro conserva pulso.
+    if (
+        (izquierdo == TIPO_PULSO && derecho == TIPO_NEUTRO) ||
+        (izquierdo == TIPO_NEUTRO && derecho == TIPO_PULSO)
+    ) {
+        return TIPO_PULSO;
+    }
+
+    // Dos literales neutros se consideran reserva por defecto.
+    if (izquierdo == TIPO_NEUTRO && derecho == TIPO_NEUTRO) {
+        return TIPO_RESERVA;
+    }
+
+    return TIPO_ERROR;
 }
 
 /*
