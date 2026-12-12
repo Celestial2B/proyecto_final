@@ -8,6 +8,20 @@
 #include <limits.h>
 
 int errores_lexicos = 0;
+
+static long long convertir_literal(const char *texto, int base) {
+    char *fin = NULL;
+
+    errno = 0;
+
+    long long valor = strtoll(texto, &fin, base);
+
+    if (errno == ERANGE || fin == texto || *fin != '\0') {
+        return LLONG_MAX;
+    }
+
+    return valor;
+}
 %}
 
 %option noyywrap
@@ -18,25 +32,8 @@ HEX         [0-9a-fA-F]
 LETRA       [a-zA-Z_]
 ALFANUM     [a-zA-Z0-9_]
 
-static long long convertir_literal(const char *texto, int base) {
-
-    char *fin = NULL;
-
-    errno = 0;
-
-    long long valor = strtoll(texto, &fin, base);
-
-    // Si el número excede la capacidad de long long,
-    // devolvemos un valor que el análisis semántico
-    // identificará como fuera de rango de 8 bits.
-    if (errno == ERANGE || fin == texto || *fin != '\0') {
-        return LLONG_MAX;
-    }
-
-    return valor;
-}
-
 %%
+
   
     /* Comentarios y saltos de línea */
 [ \t\r\n]+                   { /* Ignorar espacios, tabulaciones y saltos de línea */ }
